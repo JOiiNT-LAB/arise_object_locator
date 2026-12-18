@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>arise_object_locator_msgs</name>
+  <version>0.1.0</version>
+  <description>Service and skill definition of arise_object_locator</description>
+  <maintainer email="leop94@live.com">Leandro Pitturelli</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>rosidl_default_generators</buildtool_depend>
+  <depend>geometry_msgs</depend>
+  <exec_depend>rosidl_default_runtime</exec_depend>
+  <member_of_group>rosidl_interface_packages</member_of_group>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+    <!-- ROS4HRI skill format -->
+    <skill content-type="yaml">
+      id: locate_object
+      version: 0.1.0
+      description: >-
+        LOOK for an object with the camera and say whether it is visible and where. The arm does
+        not move and nothing is saved.
+      interface: service
+      default_interface_path: /locate_object
+      datatype: arise_object_locator_msgs/srv/LocateObject
+      functional_domains: [perception]
+      parameters:
+        in:
+          - name: object_name
+            type: string
+            required: true
+            pattern: '[a-z0-9][a-z0-9_ ]{0,59}'
+            description: Colour and kind of the object, lowercase, translated to ENGLISH.
+      confirm: false
+      timeout_s: 15.0
+      examples:
+        - '"do you see the red cube?" -> {"intent": "locate_object", "object_name": "red cube"}'
+        - '"dov''è la scatola gialla?" -> {"intent": "locate_object", "object_name": "yellow box"}'
+    </skill>
+  </export>
+</package>

@@ -1,0 +1,16 @@
+# The segmentation server. ros2_arise_vulcanexus extends this service.
+services:
+  sam3:
+    build: ./sam3_server
+    image: arise_sam3_server:0.1.0
+    container_name: arise_sam3_server
+    network_mode: host       # listens on 127.0.0.1 only (HOST, PORT)
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - HF_TOKEN=${HF_TOKEN:-}   # only to download the weights, at the first start
+    volumes:
+      - sam3_models:/models
+
+volumes:
+  sam3_models:

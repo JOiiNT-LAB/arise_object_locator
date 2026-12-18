@@ -1,0 +1,12 @@
+# Find one object in the current camera image and measure where it is. Nothing moves.
+
+string object_name      # short English description, e.g. "red cube" (or "red_cube")
+---
+bool success
+string message          # what was found, or why not
+# Centre of the object's top face in the camera optical frame, stamped with the image time:
+# z up (away from the table), x along the long side of the object.
+geometry_msgs/PoseStamped pose
+# Long side, short side of the top face, and height above the surface around it [m].
+geometry_msgs/Vector3 size
+float32 score           # confidence of the detection, 0 to 1
